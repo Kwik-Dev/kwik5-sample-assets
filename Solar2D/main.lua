@@ -1,6 +1,6 @@
 local env = require("env")
-env.book   = "book"
-env.page = "landscape"
+env.book   = "demo"
+env.page = "audio"
 env.lang   = ""
 --
 env.restore = false

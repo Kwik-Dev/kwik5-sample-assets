@@ -75,6 +75,15 @@ kwik run . --follow                      # per page: set env.page in Solar2D/mai
 All five pages were booted in the Simulator 3.0.0 (2026.3739): each logs `onInit` and no Lua error.
 `kwik doctor` reports no problems.
 
+A fresh clone is not yet a kwik project — the template gitignores `.kwik/project.json`, as its sibling
+sample repos do. Make the clone one, then the commands above answer identically:
+
+```bash
+git clone git@github.com:Kwik-Dev/kwik5-sample-assets.git && cd kwik5-sample-assets
+kwik new . --force --git keep    # merges the template's missing files, leaves the tree alone
+kwik book                        # demo, five pages
+```
+
 ## Known gaps in the CLI, found while building this
 
 None of these were patched by hand: the fixture is exactly what `kwik` 0.2.6 writes. They are

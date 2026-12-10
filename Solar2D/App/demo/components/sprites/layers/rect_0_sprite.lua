@@ -6,44 +6,27 @@ local M = {
   class = "sprite", -- spritesheet
   -- sheet = rect_0_sheet,
   properties = {
-    
-    target = "rect_0",
+    target   = "rect_0",
     filename = "sprites/uma.png",
     sheetInfo = "sprites/uma.lua",
     sheetContentWidth  = 376,
     sheetContentHeight = 188,
-    numFrames          = 2,
+    numFrames          = 8,
     width              = 188,
     height             = 188,
-    sheetType  = "uniform-sized", -- uniform-sized TexturePacker, Animate
-    
+    sheetType  = "TexturePacker", -- uniform-sized TexturePacker, Animate
   },
-  book = "",
+  book = "demo",
   layerProps = layerProps
 }
 M.sequenceData = {
-  
-      
-      
   { name = "default",
     start = 1,
-    count = 2,
-      
+    count = 8,
     time = 1000,
     loopCount = 0,
     loopDirection = "forward",
   },
-  
-      
-  { name = "test",
-    frames = { 1, 2 },
-      
-      
-    time = 1000,
-    loopCount = 0,
-    loopDirection = "forward",
-  },
-  
 }
 --
 local options = nil
@@ -53,8 +36,11 @@ if M.properties.sheetType == "TexturePacker" then
   path = path:gsub("/", ".")
   path = path:gsub(".lua", "")
   --
+  print("###", path)
   local sheetInfo = require(path)
+  print("num of sheetInfo.frames", #sheetInfo.frames)
   options = {frames = sheetInfo.frames}
+
   --
 elseif M.properties.sheetType == "Animate" then
   --
@@ -99,5 +85,8 @@ else
 end
 ---
 M.sheet = graphics.newImageSheet( "App/"..M.book.."/assets/"..M.properties.filename, system.ResourceDirectory, options )
+if M.sheet == nil then
+  print("Error to load",  "App/"..M.book.."/assets/"..M.properties.filename)
+end
 --
 return require("components.kwik.layer_spritesheet").set(M)

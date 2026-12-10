@@ -8,7 +8,7 @@ M.properties = {
   width     = 1920/4 ,
   name      = "bg",
   x         =  0, -- display.contentCenterX,
-  y         =  0, display.contentCenterY,
+  y         =  0, -- display.contentCenterY,
   alpha     = 1,
   color     = {1,1,1,1},
   textColor = {0,0,0,1}
@@ -24,7 +24,7 @@ function M:create(UI)
   local scale = app.getImageSuffix()
 
   local x, y = app.getCenter(properties.x, properties.y)
-  print(x, y)
+  -- print(x, y)
   local obj = display.newRect(x, y, properties.width*scale, properties.height*scale)
   obj:setFillColor(unpack(properties.color))
   sceneGroup:insert(obj)
@@ -37,7 +37,7 @@ function M:create(UI)
       fontSize = 10,
       align = "center",
       x = x,
-      y = properties.y,
+      y = 140,
   }
   local pageText = display.newText(options)
   pageText:setFillColor(unpack(properties.textColor))
